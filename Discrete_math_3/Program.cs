@@ -32,15 +32,18 @@ namespace Discrete_math_3
                 var truthTable = booleanEvaluator.BuildTruthTable();
                 var results = booleanEvaluator.GetResult();
 
-                Console.WriteLine("\nTurth Table");
+                Console.WriteLine();
+                Console.WriteLine("Turth Table");
                 PrintTruthTable(variables, truthTable, results);
 
                 var analyzer = new FunctionAnalyzer(variables, truthTable, results);
                 var (essential, fictitious) = analyzer.FindEssentialAndFictitiousVariables();
-                Console.WriteLine($"\nEssentials variables: {string.Join(", ", essential)}");
+                Console.WriteLine();
+                Console.WriteLine($"Essentials variables: {string.Join(", ", essential)}");
                 Console.WriteLine($"Fictitoues variables: {string.Join(", ", fictitious)}");
 
-                Console.WriteLine("\nFunction after deleting fictitious variables");
+                Console.WriteLine();
+                Console.WriteLine("Function after deleting fictitious variables");
                 var reducedEvaluator = new BooleanEvaluator(formula, essential);
                 var reducedTruthTable = reducedEvaluator.BuildTruthTable();
                 var reducedResults = reducedEvaluator.GetResult();
